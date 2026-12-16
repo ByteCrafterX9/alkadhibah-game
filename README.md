@@ -8,6 +8,12 @@ After the Pages workflow completes, open:
 
 `https://bytecrafterx9.github.io/alkadhibah-game/`
 
+## Windows desktop installer
+
+The Windows installer is built by GitHub Actions and published as a public release. Download the latest `.exe` from:
+
+`https://github.com/ByteCrafterX9/alkadhibah-game/releases/latest`
+
 ## Controls
 
 - WASD: Move

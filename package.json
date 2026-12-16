@@ -1,0 +1,47 @@
+{
+  "name": "alkadhibah-desktop",
+  "version": "1.0.0",
+  "description": "الكذبة — first-person psychological survival horror",
+  "author": "ByteCrafterX9",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "45.8.0",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "glob@^7.0.0": "14.0.6",
+    "minimatch@^9.0.0": "11.0.13",
+    "minimatch@^10.0.0": "11.0.13",
+    "semver@^7.0.0": "7.8.6",
+    "tar@^7.0.0": "8.1.9"
+  },
+  "build": {
+    "appId": "com.bytecrafterx9.alkadhibah",
+    "productName": "الكذبة",
+    "asar": true,
+    "files": [
+      "index.html",
+      "game.js",
+      "styles.css",
+      "assets/**/*",
+      "desktop/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": ["nsis"],
+      "artifactName": "alkadhibah-${version}-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

@@ -1,0 +1,47 @@
+name: Build Windows installer
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - "desktop/**"
+      - "index.html"
+      - "game.js"
+      - "styles.css"
+      - "assets/**"
+      - ".github/workflows/windows-installer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-installer
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build Windows installer
+        run: npm run dist:win
+      - name: Publish installer release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $installer = Get-ChildItem .\dist\*.exe | Select-Object -First 1
+          if (-not $installer) { throw "Windows installer was not generated." }
+          $tag = "desktop-build-$env:GITHUB_RUN_NUMBER"
+          gh release create $tag $installer.FullName --repo $env:GITHUB_REPOSITORY --title "الكذبة for Windows" --notes "Download and run the Windows installer."
