@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الكذبة</title>
+  <meta name="description" content="الكذبة — a first-person psychological survival horror game.">
+  <meta property="og:title" content="الكذبة">
+  <meta property="og:description" content="A first-person psychological survival horror game.">
+  <meta property="og:image" content="assets/cover.svg">
+  <meta name="theme-color" content="#080909">
+  <link rel="icon" href="assets/monster-face.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="لعبة الكذبة"></canvas>
+    <img id="monster-face-source" class="asset-source" alt="" src="assets/monster-face.svg">
+    <div id="crosshair" class="hidden" aria-hidden="true"></div>
+
+    <section id="title-screen" class="screen">
+      <div class="title-mark">
+        <strong lang="ar" dir="rtl">الكذبة</strong>
+      </div>
+      <p data-i18n="crewLost">CREW SIGNAL LOST // 06 DAYS</p>
+      <button id="start-button" data-i18n="enter">ENTER THE FACILITY</button>
+      <small data-i18n="controls">WASD/Arrow keys to move · Mouse or touch to look · F to hide · R to record · Q to playback · Shift to listen</small>
+    </section>
+
+    <section id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="meter-label">LIGHT</div>
+        <div class="meter"><i id="battery"></i></div>
+        <div class="meter-label">COMPOSURE</div>
+        <div class="meter calm"><i id="composure"></i></div>
+      </div>
+      <div id="objective">Find a voice log</div>
+      <div class="hud-right">
+        <div id="noise">SIGNAL <span>QUIET</span></div>
+        <div id="recordings">LOGS 0/3</div>
+      </div>
+    </section>
+
+    <div id="prompt" class="hidden"></div>
+    <div id="subtitle" class="hidden"></div>
+    <div id="touch-controls" class="hidden">
+      <div id="move-pad" class="touch-pad">
+        <button data-key="w">W</button>
+        <button data-key="a">A</button>
+        <button data-key="s">S</button>
+        <button data-key="d">D</button>
+      </div>
+      <div id="look-pad" class="touch-pad">
+        <button data-look="left">◀</button>
+        <button data-look="right">▶</button>
+        <button data-look="up">▲</button>
+        <button data-look="down">▼</button>
+      </div>
+    </div>
+
+    <section id="pause-screen" class="screen hidden">
+      <div class="pause-title" data-i18n="interrupted">SIGNAL INTERRUPTED</div>
+      <button id="resume-button" data-i18n="return">RETURN</button>
+      <button id="restart-button" data-i18n="restart">RESTART SHIFT</button>
+    </section>
+
+    <section id="settings-screen" class="screen hidden">
+      <div class="pause-title" data-i18n="settings">SETTINGS</div>
+      <div class="settings-row">
+        <label data-i18n="language">LANGUAGE</label>
+        <div class="choice-group">
+          <button class="language-button" data-lang="en">English</button>
+          <button class="language-button" data-lang="ar">العربية</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <label for="sensitivity" data-i18n="sensitivity">MOUSE SENSITIVITY</label>
+        <input id="sensitivity" type="range" min="20" max="160" value="100">
+        <span id="sensitivity-value">100%</span>
+      </div>
+      <div class="settings-row">
+        <label for="display-scale" data-i18n="displayScale">SCREEN SIZE</label>
+        <input id="display-scale" type="range" min="60" max="100" value="60">
+        <span id="display-scale-value">60%</span>
+      </div>
+      <button id="close-settings">BACK</button>
+    </section>
+
+    <div id="jumpscare" class="hidden">
+      <img id="jumpscare-face" alt="The monster" src="assets/monster-face.svg">
+      <div id="jumpscare-fallback" aria-hidden="true">
+        <span class="face-eye left"></span>
+        <span class="face-eye right"></span>
+        <span class="face-mouth"></span>
+      </div>
+    </div>
+
+    <section id="ending" class="screen hidden">
+      <div class="pause-title">THE CREW REMEMBERED YOU</div>
+      <p id="ending-copy"></p>
+      <button id="again-button">DESCEND AGAIN</button>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

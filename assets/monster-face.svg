@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 650">
+  <defs>
+    <radialGradient id="bone" cx="48%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#d7d1b9"/>
+      <stop offset=".58" stop-color="#817c6c"/>
+      <stop offset="1" stop-color="#252522"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="13" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M56 265 79 127 180 53 323 57 425 143 448 279 416 405 384 503 330 570 171 573 113 509 79 405Z"
+        fill="url(#bone)" stroke="#d7d1b9" stroke-width="9"/>
+  <path d="M90 254Q103 178 172 173Q222 179 221 239Q191 286 134 295Q104 291 90 254Z"
+        fill="#070808" filter="url(#glow)"/>
+  <path d="M279 239Q285 179 336 174Q402 178 414 252Q401 291 365 296Q310 285 279 239Z"
+        fill="#070808" filter="url(#glow)"/>
+  <path d="m225 329 27-44 27 44-27 53Z" fill="#111211" stroke="#4e4a40" stroke-width="7"/>
+  <path d="M157 411Q248 378 343 411L323 516Q252 548 179 514Z"
+        fill="#080909" stroke="#4f4b41" stroke-width="12"/>
+  <path d="M184 416v84m31-91v101m33-105v107m33-104v100m31-92v82"
+        fill="none" stroke="#c6bea8" stroke-width="12"/>
+  <path d="M91 343 123 323m258 20 34-23M140 112l54 40m164-38-48 40"
+        fill="none" stroke="#302f2a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M120 596Q250 567 380 598" fill="none" stroke="#817c6c" stroke-width="18" stroke-linecap="round"/>
+</svg>
