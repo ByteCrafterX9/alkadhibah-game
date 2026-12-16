@@ -123,6 +123,7 @@ body {
   color: #555b57;
   font-size: 10px;
   letter-spacing: .08em;
+  pointer-events: none;
 }
 
 button {
